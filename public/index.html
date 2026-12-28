@@ -171,14 +171,14 @@
       <label for="headline-input">Headline (tap to edit)</label>
       <textarea id="headline-input" oninput="updatePreview()" placeholder="Type or paste your headline"></textarea>
     </div>
-    <label class="switch line-switch"><input type="checkbox" id="cta-on" checked onchange="showCustom()"><span class="track"></span><span>Show the Comment LINK line</span></label>
+    <label class="switch line-switch"><input type="checkbox" id="cta-on" onchange="showCustom()"><span class="track"></span><span>Show the Comment LINK line</span></label>
     <div class="two">
       <div class="field-group">
         <label for="tag-select">Tag</label>
         <select id="tag-select" onchange="showCustom(true)"></select>
         <input type="text" id="tag-custom" maxlength="26" placeholder="Type your tag" oninput="updatePreview()" style="display:none">
       </div>
-      <div class="field-group" id="cta-box">
+      <div class="field-group" id="cta-box" style="visibility:hidden">
         <label for="cta-select">Bottom line</label>
         <select id="cta-select" onchange="showCustom(true)"></select>
         <input type="text" id="cta-custom" maxlength="44" placeholder="Type your line" oninput="updatePreview()" style="display:none">
@@ -488,7 +488,7 @@ function resetAll() {
   bgImg.removeAttribute('src');
   document.getElementById('img-thumb-box').innerHTML = '🖼';
   document.getElementById('img-status-text').textContent = 'No photo yet';
-  document.getElementById('tag-select').value = 'POLITICS'; document.getElementById('cta-select').value = 'link'; document.getElementById('cta-on').checked = true; showCustom();
+  document.getElementById('tag-select').value = 'POLITICS'; document.getElementById('cta-select').value = 'link'; document.getElementById('cta-on').checked = false; showCustom();
   document.getElementById('pos-input').value = 25;
   $('collab-toggle').checked = collabOn = false; leadBrand = 'poli'; showCollab();
 }
