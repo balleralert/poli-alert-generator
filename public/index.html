@@ -125,7 +125,6 @@
   .download-row .upload-label, .download-row .btn-secondary { font-size: 16px; padding: 11px 16px; }
   textarea { font-size: 16px; }
   .field-group input[type=text] { width: 100%; min-width: 0; flex: none; font-size: 16px; }
-  .line-switch { margin: 6px 0 18px; font-size: 17px; }
   .collab-row { display: flex; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
   .lead-note { font-size: 12px; color: var(--muted); font-family: sans-serif; }
   .hint { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; font-family: sans-serif; }
@@ -171,15 +170,14 @@
       <label for="headline-input">Headline (tap to edit)</label>
       <textarea id="headline-input" oninput="updatePreview()" placeholder="Type or paste your headline"></textarea>
     </div>
-    <label class="switch line-switch"><input type="checkbox" id="cta-on" onchange="showCustom()"><span class="track"></span><span>Show the Comment LINK line</span></label>
     <div class="two">
       <div class="field-group">
         <label for="tag-select">Tag</label>
         <select id="tag-select" onchange="showCustom(true)"></select>
         <input type="text" id="tag-custom" maxlength="26" placeholder="Type your tag" oninput="updatePreview()" style="display:none">
       </div>
-      <div class="field-group" id="cta-box" style="visibility:hidden">
-        <label for="cta-select">Bottom line</label>
+      <div class="field-group" id="cta-box">
+        <label for="cta-select">Comment trigger</label>
         <select id="cta-select" onchange="showCustom(true)"></select>
         <input type="text" id="cta-custom" maxlength="44" placeholder="Type your line" oninput="updatePreview()" style="display:none">
       </div>
@@ -220,8 +218,12 @@ const BA_FETCH_API = 'https://baller-alert-generator.vercel.app/api/fetch-articl
 
 // Tags in the menu. Add or remove one here.
 const TAGS = ['POLITICS','NEWS','BREAKING NEWS','ELECTIONS','OPINION','CIVICS 101','THE P.O.L.I. SHOW','DRAGGED ON THE FLOOR','ELECTIONS MATTER','POLI TICKLES','THE INTERNET REMEMBERS'];
+// ManyChat triggers. To add one: menu name, then the words on the picture. Starts on None.
 const CTAS = {
-  link:       ['Comment LINK',       'COMMENT “LINK” TO READ'],
+  none:       ['None',               ''],
+  link:       ['LINK',       'COMMENT “LINK” TO READ'],
+  podcast:    ['PODCAST',    'COMMENT “PODCAST” TO WATCH'],
+  newsletter: ['NEWSLETTER', 'COMMENT “NEWSLETTER” TO JOIN'],
   bio:        ['Link in bio',        'LINK IN BIO'],
 };
 // The category is in the story link: polialert.com/CATEGORY/story. Everything else is POLITICS.
@@ -309,7 +311,7 @@ async function renderPost(target) {
   // Headline: biggest size that fits, with even lines
   const words = ($('headline-input').value.trim() || 'Headline goes here').toUpperCase().split(/\s+/);
   const ck = $('cta-select').value;
-  const cta = !$('cta-on').checked ? '' : ck === 'custom' ? $('cta-custom').value.trim().toUpperCase() : CTAS[ck][1];
+  const cta = ck === 'custom' ? $('cta-custom').value.trim().toUpperCase() : CTAS[ck][1];
   const headBottom = cta ? HEAD_BOTTOM : HEAD_BOTTOM + 44;
   let size = MAX_HEAD, lines;
   for (; ; size -= 2) {
@@ -430,7 +432,6 @@ function showCustom(focus) {
     box.style.display = on ? 'block' : 'none';
     if (on && !was && focus) box.focus();
   });
-  $('cta-box').style.visibility = $('cta-on').checked ? 'visible' : 'hidden';
   renderPost();
 }
 
@@ -488,7 +489,7 @@ function resetAll() {
   bgImg.removeAttribute('src');
   document.getElementById('img-thumb-box').innerHTML = '🖼';
   document.getElementById('img-status-text').textContent = 'No photo yet';
-  document.getElementById('tag-select').value = 'POLITICS'; document.getElementById('cta-select').value = 'link'; document.getElementById('cta-on').checked = false; showCustom();
+  document.getElementById('tag-select').value = 'POLITICS'; document.getElementById('cta-select').value = 'none'; showCustom();
   document.getElementById('pos-input').value = 25;
   $('collab-toggle').checked = collabOn = false; leadBrand = 'poli'; showCollab();
 }
